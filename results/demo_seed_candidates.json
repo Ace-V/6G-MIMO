@@ -1,0 +1,993 @@
+{
+  "config": {
+    "M": 4,
+    "N": 4,
+    "snr_db": 5.0,
+    "p": 2,
+    "n_seeds": 100
+  },
+  "group_a": [
+    {
+      "seed": 12,
+      "x_true": [
+        1,
+        -1,
+        1,
+        1
+      ],
+      "true_bitstring": "0010",
+      "decisions": {
+        "ml": {
+          "symbols": [
+            1,
+            -1,
+            1,
+            1
+          ],
+          "bitstring": "0010",
+          "bit_errors": 0
+        },
+        "zf": {
+          "symbols": [
+            1,
+            -1,
+            1,
+            1
+          ],
+          "bitstring": "0010",
+          "bit_errors": 0
+        },
+        "mmse": {
+          "symbols": [
+            -1,
+            -1,
+            1,
+            1
+          ],
+          "bitstring": "0011",
+          "bit_errors": 1
+        },
+        "sa": {
+          "symbols": [
+            1,
+            -1,
+            1,
+            1
+          ],
+          "bitstring": "0010",
+          "bit_errors": 0
+        },
+        "qaoa": {
+          "symbols": [
+            1,
+            -1,
+            1,
+            1
+          ],
+          "bitstring": "0010",
+          "bit_errors": 0
+        }
+      },
+      "qaoa_top_probability": 0.3758208457934172,
+      "qaoa_top3": [
+        {
+          "rank": 1,
+          "bitstring": "0010",
+          "symbols": [
+            1,
+            -1,
+            1,
+            1
+          ],
+          "probability": 0.3758208457934172
+        },
+        {
+          "rank": 2,
+          "bitstring": "0011",
+          "symbols": [
+            -1,
+            -1,
+            1,
+            1
+          ],
+          "probability": 0.33482131423574807
+        },
+        {
+          "rank": 3,
+          "bitstring": "1011",
+          "symbols": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "probability": 0.2183449193645545
+        }
+      ]
+    },
+    {
+      "seed": 27,
+      "x_true": [
+        -1,
+        1,
+        -1,
+        -1
+      ],
+      "true_bitstring": "1101",
+      "decisions": {
+        "ml": {
+          "symbols": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "bitstring": "1101",
+          "bit_errors": 0
+        },
+        "zf": {
+          "symbols": [
+            1,
+            1,
+            -1,
+            -1
+          ],
+          "bitstring": "1100",
+          "bit_errors": 1
+        },
+        "mmse": {
+          "symbols": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "bitstring": "1101",
+          "bit_errors": 0
+        },
+        "sa": {
+          "symbols": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "bitstring": "1101",
+          "bit_errors": 0
+        },
+        "qaoa": {
+          "symbols": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "bitstring": "1101",
+          "bit_errors": 0
+        }
+      },
+      "qaoa_top_probability": 0.8595630516188697,
+      "qaoa_top3": [
+        {
+          "rank": 1,
+          "bitstring": "1101",
+          "symbols": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "probability": 0.8595630516188697
+        },
+        {
+          "rank": 2,
+          "bitstring": "0101",
+          "symbols": [
+            -1,
+            1,
+            -1,
+            1
+          ],
+          "probability": 0.12815812305508517
+        },
+        {
+          "rank": 3,
+          "bitstring": "1100",
+          "symbols": [
+            1,
+            1,
+            -1,
+            -1
+          ],
+          "probability": 0.004191321035861587
+        }
+      ]
+    },
+    {
+      "seed": 53,
+      "x_true": [
+        1,
+        -1,
+        1,
+        1
+      ],
+      "true_bitstring": "0010",
+      "decisions": {
+        "ml": {
+          "symbols": [
+            1,
+            -1,
+            1,
+            1
+          ],
+          "bitstring": "0010",
+          "bit_errors": 0
+        },
+        "zf": {
+          "symbols": [
+            1,
+            -1,
+            1,
+            -1
+          ],
+          "bitstring": "1010",
+          "bit_errors": 1
+        },
+        "mmse": {
+          "symbols": [
+            1,
+            -1,
+            1,
+            1
+          ],
+          "bitstring": "0010",
+          "bit_errors": 0
+        },
+        "sa": {
+          "symbols": [
+            1,
+            -1,
+            1,
+            1
+          ],
+          "bitstring": "0010",
+          "bit_errors": 0
+        },
+        "qaoa": {
+          "symbols": [
+            1,
+            -1,
+            1,
+            1
+          ],
+          "bitstring": "0010",
+          "bit_errors": 0
+        }
+      },
+      "qaoa_top_probability": 0.7704269289534497,
+      "qaoa_top3": [
+        {
+          "rank": 1,
+          "bitstring": "0010",
+          "symbols": [
+            1,
+            -1,
+            1,
+            1
+          ],
+          "probability": 0.7704269289534497
+        },
+        {
+          "rank": 2,
+          "bitstring": "1010",
+          "symbols": [
+            1,
+            -1,
+            1,
+            -1
+          ],
+          "probability": 0.10235941991752251
+        },
+        {
+          "rank": 3,
+          "bitstring": "0000",
+          "symbols": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "probability": 0.08650047896441344
+        }
+      ]
+    },
+    {
+      "seed": 78,
+      "x_true": [
+        1,
+        -1,
+        -1,
+        1
+      ],
+      "true_bitstring": "0110",
+      "decisions": {
+        "ml": {
+          "symbols": [
+            1,
+            -1,
+            -1,
+            1
+          ],
+          "bitstring": "0110",
+          "bit_errors": 0
+        },
+        "zf": {
+          "symbols": [
+            1,
+            1,
+            -1,
+            -1
+          ],
+          "bitstring": "1100",
+          "bit_errors": 2
+        },
+        "mmse": {
+          "symbols": [
+            1,
+            -1,
+            -1,
+            1
+          ],
+          "bitstring": "0110",
+          "bit_errors": 0
+        },
+        "sa": {
+          "symbols": [
+            1,
+            -1,
+            -1,
+            1
+          ],
+          "bitstring": "0110",
+          "bit_errors": 0
+        },
+        "qaoa": {
+          "symbols": [
+            1,
+            -1,
+            -1,
+            1
+          ],
+          "bitstring": "0110",
+          "bit_errors": 0
+        }
+      },
+      "qaoa_top_probability": 0.3408850909637304,
+      "qaoa_top3": [
+        {
+          "rank": 1,
+          "bitstring": "0110",
+          "symbols": [
+            1,
+            -1,
+            -1,
+            1
+          ],
+          "probability": 0.3408850909637304
+        },
+        {
+          "rank": 2,
+          "bitstring": "1100",
+          "symbols": [
+            1,
+            1,
+            -1,
+            -1
+          ],
+          "probability": 0.20982512396917483
+        },
+        {
+          "rank": 3,
+          "bitstring": "0100",
+          "symbols": [
+            1,
+            1,
+            -1,
+            1
+          ],
+          "probability": 0.09861150693646291
+        }
+      ]
+    }
+  ],
+  "group_b_first6": [
+    {
+      "seed": 5,
+      "x_true": [
+        1,
+        1,
+        -1,
+        1
+      ],
+      "true_bitstring": "0100",
+      "decisions": {
+        "ml": {
+          "symbols": [
+            1,
+            1,
+            -1,
+            1
+          ],
+          "bitstring": "0100",
+          "bit_errors": 0
+        },
+        "zf": {
+          "symbols": [
+            1,
+            1,
+            -1,
+            1
+          ],
+          "bitstring": "0100",
+          "bit_errors": 0
+        },
+        "mmse": {
+          "symbols": [
+            1,
+            1,
+            -1,
+            1
+          ],
+          "bitstring": "0100",
+          "bit_errors": 0
+        },
+        "sa": {
+          "symbols": [
+            1,
+            1,
+            -1,
+            1
+          ],
+          "bitstring": "0100",
+          "bit_errors": 0
+        },
+        "qaoa": {
+          "symbols": [
+            -1,
+            1,
+            -1,
+            1
+          ],
+          "bitstring": "0101",
+          "bit_errors": 1
+        }
+      },
+      "qaoa_top_probability": 0.40594462242389223,
+      "qaoa_top3": [
+        {
+          "rank": 1,
+          "bitstring": "0101",
+          "symbols": [
+            -1,
+            1,
+            -1,
+            1
+          ],
+          "probability": 0.40594462242389223
+        },
+        {
+          "rank": 2,
+          "bitstring": "0100",
+          "symbols": [
+            1,
+            1,
+            -1,
+            1
+          ],
+          "probability": 0.36196070582050793
+        },
+        {
+          "rank": 3,
+          "bitstring": "1101",
+          "symbols": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "probability": 0.05732119573608264
+        }
+      ]
+    },
+    {
+      "seed": 11,
+      "x_true": [
+        -1,
+        -1,
+        1,
+        -1
+      ],
+      "true_bitstring": "1011",
+      "decisions": {
+        "ml": {
+          "symbols": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "bitstring": "1011",
+          "bit_errors": 0
+        },
+        "zf": {
+          "symbols": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "bitstring": "1011",
+          "bit_errors": 0
+        },
+        "mmse": {
+          "symbols": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "bitstring": "1011",
+          "bit_errors": 0
+        },
+        "sa": {
+          "symbols": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "bitstring": "1011",
+          "bit_errors": 0
+        },
+        "qaoa": {
+          "symbols": [
+            -1,
+            1,
+            1,
+            -1
+          ],
+          "bitstring": "1001",
+          "bit_errors": 1
+        }
+      },
+      "qaoa_top_probability": 0.3600533441068803,
+      "qaoa_top3": [
+        {
+          "rank": 1,
+          "bitstring": "1001",
+          "symbols": [
+            -1,
+            1,
+            1,
+            -1
+          ],
+          "probability": 0.3600533441068803
+        },
+        {
+          "rank": 2,
+          "bitstring": "1000",
+          "symbols": [
+            1,
+            1,
+            1,
+            -1
+          ],
+          "probability": 0.16701474520993595
+        },
+        {
+          "rank": 3,
+          "bitstring": "1011",
+          "symbols": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "probability": 0.1468188505429095
+        }
+      ]
+    },
+    {
+      "seed": 18,
+      "x_true": [
+        1,
+        -1,
+        -1,
+        1
+      ],
+      "true_bitstring": "0110",
+      "decisions": {
+        "ml": {
+          "symbols": [
+            1,
+            -1,
+            -1,
+            1
+          ],
+          "bitstring": "0110",
+          "bit_errors": 0
+        },
+        "zf": {
+          "symbols": [
+            1,
+            -1,
+            -1,
+            1
+          ],
+          "bitstring": "0110",
+          "bit_errors": 0
+        },
+        "mmse": {
+          "symbols": [
+            1,
+            -1,
+            -1,
+            1
+          ],
+          "bitstring": "0110",
+          "bit_errors": 0
+        },
+        "sa": {
+          "symbols": [
+            1,
+            -1,
+            -1,
+            1
+          ],
+          "bitstring": "0110",
+          "bit_errors": 0
+        },
+        "qaoa": {
+          "symbols": [
+            1,
+            -1,
+            1,
+            1
+          ],
+          "bitstring": "0010",
+          "bit_errors": 1
+        }
+      },
+      "qaoa_top_probability": 0.38584371158770825,
+      "qaoa_top3": [
+        {
+          "rank": 1,
+          "bitstring": "0010",
+          "symbols": [
+            1,
+            -1,
+            1,
+            1
+          ],
+          "probability": 0.38584371158770825
+        },
+        {
+          "rank": 2,
+          "bitstring": "0110",
+          "symbols": [
+            1,
+            -1,
+            -1,
+            1
+          ],
+          "probability": 0.35175569616894187
+        },
+        {
+          "rank": 3,
+          "bitstring": "1010",
+          "symbols": [
+            1,
+            -1,
+            1,
+            -1
+          ],
+          "probability": 0.13018755337473217
+        }
+      ]
+    },
+    {
+      "seed": 22,
+      "x_true": [
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "true_bitstring": "1010",
+      "decisions": {
+        "ml": {
+          "symbols": [
+            1,
+            -1,
+            1,
+            -1
+          ],
+          "bitstring": "1010",
+          "bit_errors": 0
+        },
+        "zf": {
+          "symbols": [
+            1,
+            -1,
+            1,
+            -1
+          ],
+          "bitstring": "1010",
+          "bit_errors": 0
+        },
+        "mmse": {
+          "symbols": [
+            1,
+            -1,
+            1,
+            -1
+          ],
+          "bitstring": "1010",
+          "bit_errors": 0
+        },
+        "sa": {
+          "symbols": [
+            1,
+            -1,
+            1,
+            -1
+          ],
+          "bitstring": "1010",
+          "bit_errors": 0
+        },
+        "qaoa": {
+          "symbols": [
+            1,
+            1,
+            1,
+            -1
+          ],
+          "bitstring": "1000",
+          "bit_errors": 1
+        }
+      },
+      "qaoa_top_probability": 0.16801454760104476,
+      "qaoa_top3": [
+        {
+          "rank": 1,
+          "bitstring": "1000",
+          "symbols": [
+            1,
+            1,
+            1,
+            -1
+          ],
+          "probability": 0.16801454760104476
+        },
+        {
+          "rank": 2,
+          "bitstring": "1010",
+          "symbols": [
+            1,
+            -1,
+            1,
+            -1
+          ],
+          "probability": 0.1613047755177229
+        },
+        {
+          "rank": 3,
+          "bitstring": "1100",
+          "symbols": [
+            1,
+            1,
+            -1,
+            -1
+          ],
+          "probability": 0.1480898659502834
+        }
+      ]
+    },
+    {
+      "seed": 23,
+      "x_true": [
+        -1,
+        1,
+        -1,
+        1
+      ],
+      "true_bitstring": "0101",
+      "decisions": {
+        "ml": {
+          "symbols": [
+            -1,
+            1,
+            -1,
+            1
+          ],
+          "bitstring": "0101",
+          "bit_errors": 0
+        },
+        "zf": {
+          "symbols": [
+            1,
+            1,
+            -1,
+            1
+          ],
+          "bitstring": "0100",
+          "bit_errors": 1
+        },
+        "mmse": {
+          "symbols": [
+            -1,
+            1,
+            -1,
+            1
+          ],
+          "bitstring": "0101",
+          "bit_errors": 0
+        },
+        "sa": {
+          "symbols": [
+            -1,
+            1,
+            -1,
+            1
+          ],
+          "bitstring": "0101",
+          "bit_errors": 0
+        },
+        "qaoa": {
+          "symbols": [
+            1,
+            1,
+            -1,
+            1
+          ],
+          "bitstring": "0100",
+          "bit_errors": 1
+        }
+      },
+      "qaoa_top_probability": 0.2622450138613556,
+      "qaoa_top3": [
+        {
+          "rank": 1,
+          "bitstring": "0100",
+          "symbols": [
+            1,
+            1,
+            -1,
+            1
+          ],
+          "probability": 0.2622450138613556
+        },
+        {
+          "rank": 2,
+          "bitstring": "0110",
+          "symbols": [
+            1,
+            -1,
+            -1,
+            1
+          ],
+          "probability": 0.1912600904051975
+        },
+        {
+          "rank": 3,
+          "bitstring": "0101",
+          "symbols": [
+            -1,
+            1,
+            -1,
+            1
+          ],
+          "probability": 0.15908525872197324
+        }
+      ]
+    },
+    {
+      "seed": 25,
+      "x_true": [
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "true_bitstring": "1010",
+      "decisions": {
+        "ml": {
+          "symbols": [
+            1,
+            -1,
+            1,
+            -1
+          ],
+          "bitstring": "1010",
+          "bit_errors": 0
+        },
+        "zf": {
+          "symbols": [
+            1,
+            -1,
+            1,
+            -1
+          ],
+          "bitstring": "1010",
+          "bit_errors": 0
+        },
+        "mmse": {
+          "symbols": [
+            1,
+            -1,
+            1,
+            -1
+          ],
+          "bitstring": "1010",
+          "bit_errors": 0
+        },
+        "sa": {
+          "symbols": [
+            1,
+            -1,
+            1,
+            -1
+          ],
+          "bitstring": "1010",
+          "bit_errors": 0
+        },
+        "qaoa": {
+          "symbols": [
+            1,
+            -1,
+            1,
+            1
+          ],
+          "bitstring": "0010",
+          "bit_errors": 1
+        }
+      },
+      "qaoa_top_probability": 0.737173991409496,
+      "qaoa_top3": [
+        {
+          "rank": 1,
+          "bitstring": "0010",
+          "symbols": [
+            1,
+            -1,
+            1,
+            1
+          ],
+          "probability": 0.737173991409496
+        },
+        {
+          "rank": 2,
+          "bitstring": "1010",
+          "symbols": [
+            1,
+            -1,
+            1,
+            -1
+          ],
+          "probability": 0.18193065439143025
+        },
+        {
+          "rank": 3,
+          "bitstring": "0011",
+          "symbols": [
+            -1,
+            -1,
+            1,
+            1
+          ],
+          "probability": 0.05429941647567838
+        }
+      ]
+    }
+  ]
+}
