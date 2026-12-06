@@ -42,6 +42,8 @@ def main():
                 r["prob_vector"].items(), key=lambda kv: kv[1], reverse=True
             )[:3]
             top_bs, top_prob = sorted_top3[0]
+            second_prob = sorted_top3[1][1]
+            top_vs_second_gap = float(top_prob - second_prob)
 
             be = r["bit_errors"]
             print(f"\n--- Seed {s} ---")
@@ -54,7 +56,8 @@ def main():
             if is_group_a:
                 print(
                     f"  [Group (a) Highlight] ZF errors={be['zf']}, MMSE errors={be['mmse']}, "
-                    f"QAOA top prob={top_prob:.4f} ({top_prob * 100:.2f}%)"
+                    f"QAOA top prob={top_prob:.4f} ({top_prob * 100:.2f}%), "
+                    f"top-vs-second gap={top_vs_second_gap:.4f} ({top_vs_second_gap * 100:.2f} pp)"
                 )
             print("  QAOA Top-3 bitstrings:")
             top3_records = []
@@ -84,6 +87,7 @@ def main():
                         "qaoa": {"symbols": r["s_qaoa"].astype(int).tolist(), "bitstring": r["qaoa_bitstring"], "bit_errors": be["qaoa"]},
                     },
                     "qaoa_top_probability": float(top_prob),
+                    "qaoa_top_vs_second_gap": top_vs_second_gap,
                     "qaoa_top3": top3_records,
                 }
             )
@@ -96,10 +100,29 @@ def main():
         "Group (b) (first 6): QAOA error, ML correct", seeds_b, is_group_a=False
     )
 
+    zf_err_a = [
+        e for e in candidates_out["group_a"] if e["decisions"]["zf"]["bit_errors"] >= 1
+    ]
+    best_a = max(zf_err_a, key=lambda e: e["qaoa_top_vs_second_gap"])
+    candidates_out["best_group_a_zf_error_largest_gap"] = {
+        "seed": best_a["seed"],
+        "zf_bit_errors": best_a["decisions"]["zf"]["bit_errors"],
+        "mmse_bit_errors": best_a["decisions"]["mmse"]["bit_errors"],
+        "qaoa_top_probability": best_a["qaoa_top_probability"],
+        "qaoa_top_vs_second_gap": best_a["qaoa_top_vs_second_gap"],
+    }
+
     out_path = os.path.join(results_dir, "demo_seed_candidates.json")
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(candidates_out, f, indent=2)
     print(f"\n[Saved] Candidate inspection saved to {out_path}")
+    print(
+        f"\n[Winner] Group (a) seed with >= 1 ZF error and largest QAOA top-vs-second gap: "
+        f"seed={best_a['seed']} "
+        f"(ZF errors={best_a['decisions']['zf']['bit_errors']}, "
+        f"MMSE errors={best_a['decisions']['mmse']['bit_errors']}, "
+        f"gap={best_a['qaoa_top_vs_second_gap']:.4f} / {best_a['qaoa_top_vs_second_gap']*100:.2f} pp)"
+    )
 
 
 if __name__ == "__main__":

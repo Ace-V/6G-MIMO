@@ -335,6 +335,74 @@ def build_summary(results_dir: str | None = None) -> str:
             )
         lines.append("")
 
+    # -----------------------------------------------------------------------
+    # 11. Demo Seed Candidates (src/inspect_seed_candidates.py)
+    # -----------------------------------------------------------------------
+    cand_path = os.path.join(results_dir, "demo_seed_candidates.json")
+    if os.path.exists(cand_path):
+        with open(cand_path, "r", encoding="utf-8") as f:
+            dc = json.load(f)
+        dc_cfg = dc["config"]
+        winner = dc["best_group_a_zf_error_largest_gap"]
+        lines.append("## 11. Demo Seed Candidates (`src/inspect_seed_candidates.py`)\n")
+        lines.append(
+            f"- **Setup:** `M={int(dc_cfg['M'])}`, `N={int(dc_cfg['N'])}`, "
+            f"`SNR={float(dc_cfg['snr_db']):.1f} dB`, `p={int(dc_cfg['p'])}` "
+            f"(selected from `{int(dc_cfg['n_seeds'])}`-seed scan)"
+        )
+        lines.append(
+            f"- **Best Group (a) candidate (>=1 ZF error & largest QAOA top-vs-2nd gap):** "
+            f"`seed={int(winner['seed'])}` (`ZF errors={int(winner['zf_bit_errors'])}`, "
+            f"`MMSE errors={int(winner['mmse_bit_errors'])}`, "
+            f"`QAOA top prob={_fmt_pct(float(winner['qaoa_top_probability']))}`, "
+            f"`gap={float(winner['qaoa_top_vs_second_gap']):.4f}`)\n"
+        )
+
+        lines.append("### Group (a): ZF or MMSE Error, QAOA & ML Correct\n")
+        lines.append(
+            "| Seed | True (`bs`) | ML (Err) | ZF (Err) | MMSE (Err) | SA (Err) | QAOA (Err) | Top Prob | Top-vs-2nd Gap | QAOA Top-3 (Prob) |"
+        )
+        lines.append("|---|---|---|---|---|---|---|---|---|---|")
+        for e in dc["group_a"]:
+            dec = e["decisions"]
+            top3_str = ", ".join(
+                f"`'{t['bitstring']}'` ({_fmt_pct(float(t['probability']))})"
+                for t in e["qaoa_top3"]
+            )
+            lines.append(
+                f"| {int(e['seed'])} | `{e['x_true']}` (`'{e['true_bitstring']}'`) | "
+                f"`'{dec['ml']['bitstring']}'` ({int(dec['ml']['bit_errors'])}) | "
+                f"`'{dec['zf']['bitstring']}'` ({int(dec['zf']['bit_errors'])}) | "
+                f"`'{dec['mmse']['bitstring']}'` ({int(dec['mmse']['bit_errors'])}) | "
+                f"`'{dec['sa']['bitstring']}'` ({int(dec['sa']['bit_errors'])}) | "
+                f"`'{dec['qaoa']['bitstring']}'` ({int(dec['qaoa']['bit_errors'])}) | "
+                f"{_fmt_pct(float(e['qaoa_top_probability']))} | "
+                f"`{float(e['qaoa_top_vs_second_gap']):.4f}` | {top3_str} |"
+            )
+        lines.append("")
+
+        lines.append("### Group (b) (First 6): QAOA Error, ML Correct\n")
+        lines.append(
+            "| Seed | True (`bs`) | ML (Err) | ZF (Err) | MMSE (Err) | SA (Err) | QAOA (Err) | Top-vs-2nd Gap | QAOA Top-3 (Prob) |"
+        )
+        lines.append("|---|---|---|---|---|---|---|---|---|")
+        for e in dc["group_b_first6"]:
+            dec = e["decisions"]
+            top3_str = ", ".join(
+                f"`'{t['bitstring']}'` ({_fmt_pct(float(t['probability']))})"
+                for t in e["qaoa_top3"]
+            )
+            lines.append(
+                f"| {int(e['seed'])} | `{e['x_true']}` (`'{e['true_bitstring']}'`) | "
+                f"`'{dec['ml']['bitstring']}'` ({int(dec['ml']['bit_errors'])}) | "
+                f"`'{dec['zf']['bitstring']}'` ({int(dec['zf']['bit_errors'])}) | "
+                f"`'{dec['mmse']['bitstring']}'` ({int(dec['mmse']['bit_errors'])}) | "
+                f"`'{dec['sa']['bitstring']}'` ({int(dec['sa']['bit_errors'])}) | "
+                f"`'{dec['qaoa']['bitstring']}'` ({int(dec['qaoa']['bit_errors'])}) | "
+                f"`{float(e['qaoa_top_vs_second_gap']):.4f}` | {top3_str} |"
+            )
+        lines.append("")
+
     out_path = os.path.join(results_dir, "summary.md")
     content = "\n".join(lines)
     with open(out_path, "w", encoding="utf-8") as f:

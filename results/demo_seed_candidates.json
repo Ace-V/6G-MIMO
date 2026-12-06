@@ -69,6 +69,7 @@
         }
       },
       "qaoa_top_probability": 0.3758208457934172,
+      "qaoa_top_vs_second_gap": 0.04099953155766911,
       "qaoa_top3": [
         {
           "rank": 1,
@@ -167,6 +168,7 @@
         }
       },
       "qaoa_top_probability": 0.8595630516188697,
+      "qaoa_top_vs_second_gap": 0.7314049285637845,
       "qaoa_top3": [
         {
           "rank": 1,
@@ -265,6 +267,7 @@
         }
       },
       "qaoa_top_probability": 0.7704269289534497,
+      "qaoa_top_vs_second_gap": 0.6680675090359272,
       "qaoa_top3": [
         {
           "rank": 1,
@@ -363,6 +366,7 @@
         }
       },
       "qaoa_top_probability": 0.3408850909637304,
+      "qaoa_top_vs_second_gap": 0.13105996699455555,
       "qaoa_top3": [
         {
           "rank": 1,
@@ -463,6 +467,7 @@
         }
       },
       "qaoa_top_probability": 0.40594462242389223,
+      "qaoa_top_vs_second_gap": 0.0439839166033843,
       "qaoa_top3": [
         {
           "rank": 1,
@@ -561,6 +566,7 @@
         }
       },
       "qaoa_top_probability": 0.3600533441068803,
+      "qaoa_top_vs_second_gap": 0.19303859889694433,
       "qaoa_top3": [
         {
           "rank": 1,
@@ -659,6 +665,7 @@
         }
       },
       "qaoa_top_probability": 0.38584371158770825,
+      "qaoa_top_vs_second_gap": 0.03408801541876638,
       "qaoa_top3": [
         {
           "rank": 1,
@@ -757,6 +764,7 @@
         }
       },
       "qaoa_top_probability": 0.16801454760104476,
+      "qaoa_top_vs_second_gap": 0.006709772083321852,
       "qaoa_top3": [
         {
           "rank": 1,
@@ -855,6 +863,7 @@
         }
       },
       "qaoa_top_probability": 0.2622450138613556,
+      "qaoa_top_vs_second_gap": 0.07098492345615812,
       "qaoa_top3": [
         {
           "rank": 1,
@@ -953,6 +962,7 @@
         }
       },
       "qaoa_top_probability": 0.737173991409496,
+      "qaoa_top_vs_second_gap": 0.5552433370180658,
       "qaoa_top3": [
         {
           "rank": 1,
@@ -989,5 +999,12 @@
         }
       ]
     }
-  ]
+  ],
+  "best_group_a_zf_error_largest_gap": {
+    "seed": 27,
+    "zf_bit_errors": 1,
+    "mmse_bit_errors": 0,
+    "qaoa_top_probability": 0.8595630516188697,
+    "qaoa_top_vs_second_gap": 0.7314049285637845
+  }
 }

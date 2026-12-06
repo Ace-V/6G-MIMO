@@ -208,6 +208,11 @@ def run_qaoa_mimo(
             # Save decomposed circuit diagram
             decomposed_circuit = bound_circuit.decompose().decompose(["PauliEvolution"])
             fig_circuit = decomposed_circuit.draw(output="mpl", style="iqp")
+            fig_circuit.suptitle(
+                f"QAOA (p=1) Decomposed Quantum Circuit (M={M} Rx, N={N} Qubits)",
+                fontsize=12,
+                fontweight="bold",
+            )
             circuit_path = os.path.join(results_dir, "qaoa_circuit.png")
             fig_circuit.savefig(circuit_path, dpi=200, bbox_inches="tight")
             plt.close(fig_circuit)

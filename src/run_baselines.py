@@ -380,7 +380,7 @@ def run_high_stat_unpaired_baselines(
     b_ml = np.array(results["ber_ml"], dtype=float)
     upper_bound = 1.0 / total_bits
 
-    # Measured nonzero BER curves (unpaired)
+    # Simulated nonzero BER curves (unpaired)
     ax.semilogy(
         snrs[b_zf > 0],
         b_zf[b_zf > 0],
